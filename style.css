@@ -1,0 +1,299 @@
+/* --- Global Reset & Typography --- */
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&family=Lusitana:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Poppins is the main text font */
+    font-family: 'Poppins', sans-serif; 
+}
+
+:root {
+    /* Color Palette */
+    --color-primary-dark: #7b4b13; /* Dark Brown (Header/Primary Buttons) */
+    --color-primary-light: #a0522d; /* Sienna Brown (Accents/Secondary Buttons) */
+    --color-background-light: #fff7e9; /* Light Beige Background (Body) */
+    --color-background-offwhite: #fcf8f3; /* Very Light Background (Cards) */
+    --color-text-dark: #4a2b0f; /* Dark Brown Text */
+    --color-text-medium: #6b3e26; /* Medium Brown Text */
+    --color-accent-gold: #ffd700; /* Gold (Ratings) */
+    --color-border-light: #e0d9cf;
+}
+
+body {
+    background: var(--color-background-light);
+    color: var(--color-text-dark);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Lusitana', serif; /* Serif font for headings */
+    color: var(--color-text-dark);
+    margin-bottom: 0.5em;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary-light);
+    transition: color 0.3s;
+}
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+
+/* ---------- Universal Header & Navigation (Used on Home, Contact, etc.) ---------- */
+header {
+    background: var(--color-primary-dark);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%; /* Responsive padding */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.logo {
+    font-family: 'Pacifico', cursive; /* Script font for logo */
+    font-size: 32px;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4); 
+    margin-right: 20px;
+}
+
+nav a {
+    color: #fff;
+    margin-left: 25px;
+    font-size: 17px;
+    padding: 5px 0;
+    position: relative;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+}
+
+nav a:hover, nav a.active {
+    opacity: 1;
+    color: #fff;
+}
+
+nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--color-background-light);
+    border-radius: 2px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background-color: #fcf8f3;
+    border-radius: 25px;
+    padding: 5px 15px;
+    max-width: 250px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: var(--color-text-dark);
+    padding: 5px 0;
+    width: 100%;
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin-left: 10px;
+    color: var(--color-primary-light);
+}
+
+
+/* ---------- Forms (Login, Admin Add/Edit, Contact) ---------- */
+.form-container {
+    max-width: 450px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border-top: 5px solid var(--color-primary-light);
+}
+
+.form-container h2 {
+    font-family: 'Lusitana', serif;
+    text-align: center;
+    color: var(--color-primary-dark);
+    margin-bottom: 25px;
+    font-size: 30px;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: var(--color-text-medium);
+    font-size: 15px;
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="password"],
+.form-container input[type="number"],
+.form-container textarea,
+.form-container select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--color-border-light);
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-container input:focus,
+.form-container textarea:focus,
+.form-container select:focus {
+    border-color: var(--color-primary-light);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(160, 82, 45, 0.1);
+}
+
+.main-button, 
+.form-container button[type="submit"] {
+    display: block;
+    width: 100%;
+    background-color: var(--color-primary-light);
+    color: white;
+    border: none;
+    padding: 14px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.main-button:hover, 
+.form-container button[type="submit"]:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+.message-box {
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.success-message {
+    background-color: #e6ffe6;
+    color: #1e8449;
+    border: 1px solid #1e8449;
+}
+
+.error-message {
+    background-color: #ffe6e6;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+
+/* ---------- Utility & Admin Styles (for admin.php, manage_items.php) ---------- */
+.admin-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.admin-table th, .admin-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border-light);
+    font-size: 15px;
+}
+
+.admin-table th {
+    background-color: var(--color-background-offwhite);
+    color: var(--color-primary-dark);
+    font-weight: 600;
+}
+
+.admin-table tr:hover {
+    background-color: #fffafa;
+}
+
+.img-preview {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+
+/* ---------- Responsive Adjustments ---------- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+    .logo {
+        margin-bottom: 10px;
+    }
+    nav {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        justify-content: space-between;
+    }
+    nav a {
+        margin-left: 0;
+        margin-right: 15px;
+        font-size: 15px;
+    }
+    .search-box {
+        width: 100%;
+        max-width: none;
+        margin-top: 10px;
+    }
+    
+    .form-container {
+        margin: 40px 20px;
+    }
+
+    .admin-container {
+        padding: 15px;
+        margin: 20px 10px;
+    }
+
+    .admin-table th, .admin-table td {
+        padding: 8px;
+        font-size: 14px;
+        display: block; /* Stack on mobile for some tables, depending on content */
+        width: 100%;
+    }
+}
